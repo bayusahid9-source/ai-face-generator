@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Face Scanner</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .box {
+      width: 380px;
+      background: rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    p {
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .loading {
+      width: 100%;
+      height: 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      margin-top: 20px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .bar {
+      width: 0%;
+      height: 100%;
+      background: limegreen;
+      transition: width 0.3s;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      animation: pop 0.5s ease;
+    }
+
+    .result img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>AI Face Scanner</h1>
+    <p>Klik tombol untuk melihat hasil analisis wajah terbaru AI.</p>
+
+    <button onclick="startScan()">Mulai Scan</button>
+
+    <div class="loading" id="loading">
+      <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="result" id="result">
+      <h2>😱 Wajah Terdeteksi!</h2>
+      <p>AI menemukan foto anomali berikut:</p>
+
+      <!-- GANTI FOTO DI BAWAH DENGAN LINK FOTO TEMAN -->
+      <img src="https://imgur.com/a/dG30iSB"/>
+
+      <h3>😂😂😂😂😂😂😂😂😂😂😂</h3>
+    </div>
+  </div>
+
+  <script>
+    function startScan() {
+      const loading = document.getElementById('loading');
+      const bar = document.getElementById('bar');
+      const result = document.getElementById('result');
+
+      loading.style.display = 'block';
+
+      let width = 0;
+
+      const interval = setInterval(() => {
+        width += Math.random() * 20;
+
+        if (width >= 100) {
+          width = 100;
+          clearInterval(interval);
+
+          setTimeout(() => {
+            result.style.display = 'block';
+          }, 500);
+        }
+
+        bar.style.width = width + '%';
+      }, 300);
+    }
+  </script>
+</body>
+</html>
